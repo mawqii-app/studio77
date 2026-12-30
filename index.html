@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو ٧٧ — نشر ورد على العملاء</title>
+<style>
+:root{--ink:#251f21;--ink2:#585254;--hair:#eae9ea;--sand:#f4efec;--teal:#73a89a;--red:#ed313e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;background:#fff;min-height:100vh;padding:20px 18px 40px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:var(--ink2);font-size:13px;margin:0 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+nav button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--hair);background:#fff;border-radius:999px;cursor:pointer;color:var(--ink)}
+nav button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+label{display:block;font-size:12px;color:var(--ink2);margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--hair);border-radius:6px;background:#fff;color:var(--ink)}
+textarea{min-height:90px}
+button.primary{font:inherit;font-size:14px;margin:14px 0;padding:9px 16px;border:0;border-radius:6px;background:var(--ink);color:#fff;cursor:pointer}
+button.ghost{font:inherit;font-size:12px;margin-inline-start:8px;padding:5px 10px;border:1px solid var(--hair);border-radius:6px;background:#fff;cursor:pointer;color:var(--ink2)}
+a.btn{display:inline-block;margin:10px 0;padding:8px 14px;border:1px solid var(--hair);border-radius:6px;color:var(--ink);text-decoration:none;font-size:13px}
+pre{background:var(--sand);padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;margin:8px 0}
+.meta{color:var(--ink2);font-size:12px;margin:4px 0}
+.key{border-inline-start:3px solid var(--teal);padding-inline-start:10px;margin:8px 0;font-size:14px}
+.warn{padding-inline-start:18px;color:#7a4b00;font-size:13px}
+.danger{color:var(--red);font-weight:600}
+.rep{border-top:1px solid var(--hair);padding:10px 0}
+.tone{color:var(--teal);font-size:12px;font-weight:600;margin:0}
+.row{border-top:1px solid var(--hair);padding:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.hint{font-size:12px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>استوديو ٧٧</h1>
+<p class="sub">مودريتور صفحتك: أفكار، بوستات، ردود، مودريشن، صور، خطة. كل حاجة على جهازك، من غير حساب ولا اشتراك.</p>
+
+<div class="grid">
+  <div><label>اسم الصفحة</label><input id="name"></div>
+  <div><label>المنتج</label><input id="product"></div>
+  <div><label>السعر</label><input id="price"></div>
+  <div><label>مدة التوصيل</label><input id="shipping"></div>
+  <div><label>مدة الاسترجاع (أيام)</label><input id="returns"></div>
+  <div><label>رقم الواتساب</label><input id="wa"></div>
+</div>
+
+<nav>
+  <button data-tab="ideas">أفكار</button>
+  <button data-tab="write">كاتب</button>
+  <button data-tab="media">صور وفيديو</button>
+  <button data-tab="reply">ردود</button>
+  <button data-tab="moderate">مودريشن</button>
+  <button data-tab="plan">خطة</button>
+  <button data-tab="prompt">برومت</button>
+</nav>
+
+<section class="panel" id="p-ideas">
+  <label>عدد الأفكار</label>
+  <select id="ideas-count"><option value="6">٦</option><option value="12" selected>١٢</option><option value="20">٢٠</option></select>
+  <button class="primary" id="ideas-go">هات الأفكار</button>
+  <div id="ideas-out"></div>
+</section>
+
+<section class="panel" id="p-write">
+  <div class="grid">
+    <div><label>المنصة</label><select id="platform"><option value="facebook">فيسبوك</option><option value="instagram">إنستجرام</option><option value="whatsapp">واتساب بيزنس</option><option value="story">ستوري</option></select></div>
+    <div><label>نوع البوست</label><select id="goal"><option value="offer">عرض أو خصم</option><option value="new">منتج جديد</option><option value="tip">نصيحة</option><option value="ask">سؤال للتفاعل</option><option value="behind">خلف الكواليس</option><option value="proof">رأي عميل</option></select></div>
+    <div><label>النبرة</label><select id="tone"><option value="friendly">ودي</option><option value="formal">رسمي</option><option value="short">مختصر</option><option value="sales">بيعي</option></select></div>
+    <div><label>العرض أو التفاصيل</label><input id="offer" placeholder="خصم ٢٠٪ لحد آخر الأسبوع"></div>
+  </div>
+  <button class="primary" id="write-go">اكتب البوست</button>
+  <div id="write-out"></div>
+</section>
+
+<section class="panel" id="p-media">
+  <label>شكل الصورة</label>
+  <select id="imgstyle">
+    <option value="studio">استوديو أبيض</option>
+    <option value="beige">خلفية بيج دافية</option>
+    <option value="life">لايف ستايل</option>
+    <option value="flat">من فوق (فلات لاي)</option>
+    <option value="sale">مساحة لكلام العرض</option>
+  </select>
+  <button class="primary" id="img-go">هات البرومت والصورة</button>
+  <div id="img-out"></div>
+  <button class="primary" id="video-go">هات سكريبت فيديو ١٥ ثانية</button>
+  <div id="video-out"></div>
+</section>
+
+<section class="panel" id="p-reply">
+  <label>تعليق العميل</label>
+  <textarea id="comment" placeholder="بكام الكوتشي ده؟"></textarea>
+  <button class="primary" id="reply-go">صنّف واكتب الردود</button>
+  <div id="reply-out"></div>
+</section>
+
+<section class="panel" id="p-moderate">
+  <label>التعليق اللي عايز تفحصه</label>
+  <textarea id="modtext" placeholder="تحويل فودافون كاش 01000000000"></textarea>
+  <button class="primary" id="mod-go">افحص التعليق</button>
+  <div id="mod-out"></div>
+</section>
+
+<section class="panel" id="p-plan">
+  <h3>البوستات في الخطة</h3>
+  <div id="queue"></div>
+  <h3>أفضل وقت للنشر</h3>
+  <p class="hint">فيسبوك: ١٢-٢ الظهر و٨-١٠ بالليل · إنستجرام: ١١-١ الظهر و٧-٩ بالليل · واتساب: ١٠-١٢ الصبح و٨-١٠ بالليل · ستوري: ٩-١١ الصبح و٩-١١ بالليل</p>
+</section>
+
+<section class="panel" id="p-prompt">
+  <p class="hint">انسخ البرومت ده في ChatGPT أو Gemini المجاني، وغيّر السطور اللي فيها ___ ببياناتك. بعدها الصق تعليق العميل وهيرجعلك النوع والأولوية و٣ ردود.</p>
+  <button class="primary" id="prompt-copy">انسخ البرومت كله</button>
+  <textarea id="prompt-text" style="min-height:280px"></textarea>
+</section>
+
+<p class="hint">مفيش حاجة بتتنشر ولا بتتبعت من الصفحة دي. البيانات محفوظة على المتصفح بس.</p>
+</div>
+<script>
+// بيانات تطبيق ٧٧ — كل النصوص بالمصري ومكتوبة هنا مش في الكود
+
+const PLATFORMS = [
+  { id: 'facebook', label: 'فيسبوك', limit: 63206, best: '١٢-٢ الظهر و٨-١٠ بالليل', tags: 5, preview: 'fb' },
+  { id: 'instagram', label: 'إنستجرام', limit: 2200, best: '١١-١ الظهر و٧-٩ بالليل', tags: 12, preview: 'ig' },
+  { id: 'whatsapp', label: 'واتساب بيزنس', limit: 1024, best: '١٠-١٢ الصبح و٨-١٠ بالليل', tags: 3, preview: 'wa' },
+  { id: 'story', label: 'ستوري', limit: 120, best: '٩-١١ الصبح و٩-١١ بالليل', tags: 1, preview: 'st' },
+];
+
+const GOALS = [
+  { id: 'offer', label: 'عرض أو خصم' },
+  { id: 'new', label: 'منتج جديد' },
+  { id: 'tip', label: 'نصيحة أو معلومة' },
+  { id: 'ask', label: 'سؤال للتفاعل' },
+  { id: 'behind', label: 'خلف الكواليس' },
+  { id: 'proof', label: 'رأي عميل' },
+];
+
+const TONES = [
+  { id: 'friendly', label: 'ودي' },
+  { id: 'formal', label: 'رسمي' },
+  { id: 'short', label: 'مختصر' },
+  { id: 'sales', label: 'بيعي' },
+];
+
+const HOOKS = {
+  offer: {
+    friendly: ['خبر حلو النهاردة', 'عرض مش هيتكرر', 'الفرصة اللي كنت مستنيها'],
+    formal: ['يسرنا أن نعلن', 'عرض جديد متاح الآن', 'نقدم لكم'],
+    short: ['خصم', 'عرض', 'لفترة محدودة'],
+    sales: ['متسبهاش تفوتك', 'آخر كام قطعة', 'السعر نزل'],
+  },
+  new: {
+    friendly: ['وصلنا حاجة جديدة', 'أول مرة عندنا', 'شوفوا الجديد'],
+    formal: ['نعلن عن توفر', 'أضفنا للمعروض', 'متاح الآن'],
+    short: ['جديد', 'وصل حديثًا', 'متوفر'],
+    sales: ['جديد ومحدود', 'الكمية قليلة', 'جديد وبيسحب'],
+  },
+  tip: {
+    friendly: ['نصيحة صغيرة تفرق', 'حاجة كتير بتغلط فيها', 'خليني أقولك'],
+    formal: ['من خبرتنا', 'معلومة تهمك', 'للاستفادة'],
+    short: ['نصيحة', 'افتكر', 'مهم'],
+    sales: ['عشان تشتري صح', 'قبل ما تختار', 'الفرق بيبان'],
+  },
+  ask: {
+    friendly: ['سؤال على السريع', 'قولي رأيك', 'محتاج رأيك'],
+    formal: ['نود معرفة رأيكم', 'استطلاع سريع', 'شاركونا'],
+    short: ['إيه رأيك؟', 'اختار', 'قول'],
+    sales: ['الأنسب لك إيه؟', 'اختار واكتب', 'إيه اللي ينفعك'],
+  },
+  behind: {
+    friendly: ['ورا الكواليس', 'حاجة مش بتشوفوها', 'يوم عندنا'],
+    formal: ['لمحة عن العمل', 'داخل الصفحة', 'كيف نعمل'],
+    short: ['من جوه', 'ورا الكواليس', 'يوم شغل'],
+    sales: ['اللي بتدفع فيه', 'ليه سعرنا كده', 'من غير كلام'],
+  },
+  proof: {
+    friendly: ['عميل قالي حاجة تفرح', 'الرد اللي وصلنا', 'تجربة عميل'],
+    formal: ['شهادة من عميل', 'رأي أحد عملائنا', 'تقييم'],
+    short: ['رأي عميل', 'تجربة', 'شهادة'],
+    sales: ['الناس بتقول', 'اللي جربه عارف', 'مش كلامنا'],
+  },
+};
+
+const BODY = {
+  offer: '«{product}» — {offer}. السعر {price}.',
+  new: '«{product}» متوفر دلوقتي. {offer}',
+  tip: '{tip}',
+  ask: 'لو {product} قدامك: {offer} ولا تدور على حاجة تانية؟ اكتب رأيك في كومنت.',
+  behind: '«{product}» بنجهزه إزاي: {offer}',
+  proof: 'عميل اشترى «{product}» قال: «{offer}»',
+};
+
+const CTAS = {
+  friendly: ['اكتب «سعر» في كومنت وأنا أبعتلك التفاصيل على الخاص.', 'لو حابب تعرف أكتر كلمنا واتساب {wa}.', 'قولي في كومنت وأنا برد عليك.'],
+  formal: ['للاستفسار والطلب يرجى التواصل على واتساب {wa}.', 'التفاصيل متاحة على واتساب {wa}.', 'يسعدنا الرد على استفساراتكم.'],
+  short: ['كلمنا: {wa}', 'للتوصيل كلمنا: {wa}', 'السعر والتفاصيل في الخاص.'],
+  sales: ['الكمية محدودة — كلمنا واتساب {wa} قبل ما تخلص.', 'ابعت «سعر» في كومنت وخلاص.', 'اطلبه دلوقتي على {wa} والتوصيل {shipping}.'],
+};
+
+const TAGS = {
+  base: ['#مصر', '#اونلاين_شوبينج', '#توصيل_لكل_المحافظات'],
+  extra: ['#عروض', '#خصم', '#جديد', '#توصيل', '#كاش_عند_الاستلام'],
+};
+
+const TIPS = [
+  'لو بتشتري أونلاين: اسأل عن سياسة الاسترجاع قبل ما تدفع، مش بعد.',
+  'الفرق بين السعر الغالي والرخيص غالبًا في الخامة، مش في الشكل.',
+  'اطلب صورة للمنتج الحقيقي مش صورة الكتالوج قبل ما تحول أي فلوس.',
+  'قبل ما تشتري مقاس، قيس رجلك بالمسطرة آخر اليوم — الرجل بتكبر شوية.',
+  'التوصيل بيطول في المواسم، اطلب قبل العيد بأسبوع على الأقل.',
+];
+
+const REPLIES = {
+  price: {
+    label: 'سؤال سعر',
+    priority: 'متوسطة',
+    sla: 'رد في ٣٠ دقيقة',
+    next: 'ابعت السعر في التعليق نفسه — ده بيوفر ٣ رسائل خاص.',
+    friendly: ['أهلاً {name} 🌟 سعره {price}، والتوصيل {shipping}. لو حابب أبعتهولك على الخاص اكتب «سعر».', 'أهلاً بيك {name}. السعر {price} والتوصيل {shipping}، وكاش عند الاستلام متاح.'],
+    formal: ['تحية طيبة {name}. سعر «{product}» {price}، والتوصيل {shipping}. للطلب يرجى التواصل على {wa}.', 'أهلاً {name}. السعر {price} شامل التوصيل {shipping}.'],
+    short: ['{price} + توصيل {shipping}. كلمنا {wa}.', 'سعره {price}. التوصيل {shipping}.'],
+    sales: ['{price} بس النهاردة، والتوصيل {shipping}. الكمية محدودة — اكتب «سعر» وأنا أبعتلك.', 'سعره {price} وكاش عند الاستلام. اطلبه قبل ما تخلص الكمية.'],
+  },
+  availability: {
+    label: 'متاح ولا لأ',
+    priority: 'متوسطة',
+    sla: 'رد في ٣٠ دقيقة',
+    next: 'لو مش متاح، قول بديله في نفس الرد.',
+    friendly: ['أيوه {name} متاح ✅ وفي منه ألوان تانية. تحب أبعتهولك؟', 'متوفر {name}، وممكن أوريك الصور على الخاص.'],
+    formal: ['نعم {name}، المنتج متوفر حاليًا.', 'المقاس/اللون المطلوب متوفر، ويمكن تأكيده على {wa}.'],
+    short: ['متاح ✅', 'موجود دلوقتي.'],
+    sales: ['متاح بس الكمية قليلة — اكتب «سعر» بسرعة.', 'متوفر وبيتسحب — كلمنا {wa}.'],
+  },
+  shipping: {
+    label: 'شحن وتوصيل',
+    priority: 'متوسطة',
+    sla: 'رد في ٣٠ دقيقة',
+    next: 'اكتب مدة التوصيل والمحافظات اللي بتوصلها.',
+    friendly: ['التوصيل {shipping} لكل المحافظات {name} 🚚 والدفع كاش عند الاستلام.', 'بنوصل {name} في {shipping}، وبتستلم وتدفع في نفس الوقت.'],
+    formal: ['مدة التوصيل {shipping}، والتغطية تشمل معظم المحافظات.', 'التوصيل {shipping} من تأكيد الطلب.'],
+    short: ['التوصيل {shipping}.', '{shipping} وكاش عند الاستلام.'],
+    sales: ['التوصيل {shipping} — اطلب دلوقتي وتستلم وتدفع في نفس الوقت.', 'بنوصل {shipping}، ولو طلبت النهاردة تلحق قبل الزحمة.'],
+  },
+  order: {
+    label: 'طلب شراء',
+    priority: 'عالية',
+    sla: 'رد في ١٥ دقيقة',
+    next: 'خد الاسم والعنوان والرقم على الخاص، ومتسيبش الطلب في الكومنت.',
+    friendly: ['تمام {name} 🎉 هبعتلك على الخاص دلوقتي ناخد العنوان والرقم.', 'أهلاً بيك {name}، خلينا نكمل على الخاص عشان العنوان.'],
+    formal: ['شكرًا {name}. سنتواصل معك على الخاص لاستكمال بيانات الطلب.', 'يرجى إرسال الاسم والعنوان على {wa} لاستكمال الطلب.'],
+    short: ['ابعت العنوان والرقم على {wa}.', 'كمل معانا على الخاص.'],
+    sales: ['الطلب بيتم على {wa} في دقيقة — ابعت الاسم والعنوان والرقم.', 'اطلب دلوقتي، والتوصيل {shipping} والدفع كاش.'],
+  },
+  complaint: {
+    label: 'شكوى',
+    priority: 'عالية جدًا',
+    sla: 'رد في ١٥ دقيقة',
+    next: 'متعدهاش. اعتذر، خد رقم الطلب، وحوّلها لبشري فورًا.',
+    friendly: ['أنا آسف جدًا {name} 😔 ده مش المستوى اللي بنشتغل بيه. ابعتلي رقم الطلب على الخاص وأنا أتابعها بنفسي النهاردة.', 'حقك عليّا {name}. ابعتلي صورة ورقم الطلب وأنا هحلها معاك على طول.'],
+    formal: ['نعتذر عن هذه التجربة {name}. يرجى إرسال رقم الطلب على {wa} وسيتم المتابعة فورًا.', 'نأسف للإزعاج، وسيتم مراجعة الطلب وإفادتكم.'],
+    short: ['آسفين — ابعت رقم الطلب على الخاص.', 'معلش، ابعت التفاصيل ونحلها.'],
+    sales: ['حقك علينا {name}. ابعت رقم الطلب وهنعملك استبدال أو استرجاع على حسابنا.', 'هنحلها النهاردة — ابعت رقم الطلب والصور.'],
+  },
+  refund: {
+    label: 'استرجاع أو استبدال',
+    priority: 'عالية',
+    sla: 'رد في ١٥ دقيقة',
+    next: 'اذكر المدة والشروط بالظبط، ومتوعدش بحاجة مش مضمونة.',
+    friendly: ['مفيش مشكلة {name}، الاسترجاع خلال {returns} بشرط إن المنتج بحالته. ابعت رقم الطلب وأنا أظبطها.', 'بنستبدل خلال {returns} من غير وجع دماغ — ابعت رقم الطلب.'],
+    formal: ['سياسة الاسترجاع: خلال {returns} من الاستلام وبحالة المنتج الأصلية. يرجى إرسال رقم الطلب.', 'يمكن الاستبدال خلال {returns} وفق الشروط.'],
+    short: ['استرجاع خلال {returns} — ابعت رقم الطلب.', 'بنستبدل خلال {returns}.'],
+    sales: ['الاسترجاع خلال {returns} من غير أسئلة كتير — ابعت رقم الطلب وخلص.', 'مفيش قلق: {returns} استرجاع، وابعت رقم الطلب.'],
+  },
+  praise: {
+    label: 'مدح',
+    priority: 'منخفضة',
+    sla: 'رد في ساعة',
+    next: 'اشكره واطلب منه صورة أو تقييم — بيفيدك في البوستات.',
+    friendly: ['تسلم يا {name} ❤️ كلامك بيفرق معانا. لو حابب ابعتلنا صورة وننزلها في الصفحة.', 'ربنا يكرمك {name} 🌟 نورتنا.'],
+    formal: ['شكرًا لك {name}، يسعدنا خدمتك دائمًا.', 'نشكرك على ثقتك بنا.'],
+    short: ['تسلم ❤️', 'شكرًا يا {name}.'],
+    sales: ['تسلم يا {name}! لو حابب، اكتب تجربتك في كومنت وخلّي الناس تعرف.', 'شكرًا {name} — ولو محتاج حاجة تانية أنا هنا.'],
+  },
+  question: {
+    label: 'استفسار عام',
+    priority: 'متوسطة',
+    sla: 'رد في ٣٠ دقيقة',
+    next: 'لو السؤال مش واضح، اسأل سؤال واحد بس يوضحه.',
+    friendly: ['أهلاً {name} 👋 قولي بالظبط محتاج تعرف إيه وأنا أساعدك.', 'تحت أمرك {name}، اسأل براحتك.'],
+    formal: ['أهلاً {name}، يسعدنا مساعدتك. يرجى توضيح الاستفسار.', 'تحت أمركم، يرجى تحديد الاستفسار.'],
+    short: ['قولي محتاج إيه؟', 'اسأل وأنا أرد.'],
+    sales: ['قولي بتدور على إيه وأنا أرشحلك الأنسب.', 'اكتب اللي محتاجه وأنا أبعتهولك.'],
+  },
+};
+
+const SPAM_REPLY = {
+  label: 'سبام أو نصب',
+  priority: 'تجاهل',
+  sla: 'متردش',
+  next: 'متطمنش عليه ومتبعتش أي بيانات. أخفيه أو اعمله بلوك.',
+};
+
+const CLASSIFY = [
+  { type: 'spam', words: ['فودافون كاش', 'فودافونكاش', 'انستاباي', 'انستا باي', 'تحويل', 'محفظة', 'كلمني على الرقم', 'رقمي ده', 'شغل من البيت', 'ربح مضمون', 'استثمار مضمون', 'بوت تليجرام', 'اربح'] },
+  { type: 'complaint', words: ['مكسور', 'بايظ', 'مش شغال', 'متأخر', 'مبعتش', 'مجاش', 'غلط', 'عيب', 'وحش', 'زفت', 'مش زي', 'خربان', 'ناقص'] },
+  { type: 'refund', words: ['استرجاع', 'استبدال', 'ارجع المنتج', 'أرجع', 'فلوسي', 'ريح', 'مرتجع'] },
+  { type: 'shipping', words: ['الشحن', 'شحن', 'التوصيل', 'توصيل', 'بيوصل', 'امتى يوصل', 'امتي يوصل', 'كام يوم', 'محافظة', 'المحافظات', 'دليفري'] },
+  { type: 'price', words: ['بكام', 'كام', 'السعر', 'سعر', 'سعرها', 'سعره', 'بكام ده', 'بكام دا', 'ثمن'] },
+  { type: 'availability', words: ['متاح', 'موجود', 'لسه موجود', 'في منه', 'فيه منه', 'مقاس', 'لون', 'ألوان', 'الوان'] },
+  { type: 'order', words: ['عايز اطلب', 'عاوز اطلب', 'هطلب', 'اطلب', 'أطلب', 'ازاي اشتري', 'إزاي أشتري', 'اوردر', 'أوردر', 'عايزه', 'عاوزة'] },
+  { type: 'praise', words: ['شكرا', 'شكرًا', 'تسلم', 'تسلمي', 'جامد', 'تحفة', 'ممتاز', 'ربنا يكرمك', 'بجد حلو', 'الله ينور'] },
+];
+
+const MOD_RULES = [
+  { id: 'scam', label: 'طلب دفع خارج الصفحة', action: 'hide', why: 'علامة نصب معروفة: بيطلب تحويل على محفظة أو فودافون كاش.', patterns: ['فودافون\\s*كاش', 'فودافونكاش', 'انستا\\s*باى', 'انستاباي', 'تحويل\\s*(على|علي)?\\s*(المحفظة|رقم)', 'محفظة'] },
+  { id: 'otherpage', label: 'دعوة لرقم أو صفحة تانية', action: 'flag', why: 'بيوجّه العميل بره صفحتك — راجعه.', patterns: ['كلمني\\s*على', 'اتصل\\s*على', 'الواتس\\s*بتاعي', 'صفحتي', 'رقمي\\s*ده'] },
+  { id: 'phone', label: 'رقم تليفون في التعليق', action: 'flag', why: 'رقم ظاهر في تعليق عام — راجعه قبل ما تسيبه.', patterns: ['(?:\\+?20|0)?1[0125][0-9]{8}'] },
+  { id: 'link', label: 'لينك خارجي', action: 'flag', why: 'لينك في التعليق — ممكن يكون نصب أو منافس.', patterns: ['https?://', 'www\\.', '\\.com', '\\.net', 'bit\\.ly', 't\\.me/'] },
+  { id: 'insult', label: 'إساءة أو اتهام', action: 'escalate', why: 'إساءة أو اتهام بالنصب — ردها بنفسك، البوت مش هيعتذر صح.', patterns: ['نصاب', 'حرامي', 'كذاب', 'فاشل', 'زفت', 'وسخ', 'حقير', 'كلب', 'حيوان', 'غبي'] },
+  { id: 'complaint', label: 'شكوى منتج أو توصيل', action: 'escalate', why: 'شكوى محتاجة رد بشري في ١٥ دقيقة.', patterns: ['مكسور', 'بايظ', 'مش\\s*شغال', 'متأخر', 'مبعتش', 'مجاش', 'مش\\s*زي', 'خربان', 'ناقص'] },
+  { id: 'money', label: 'كلام عن فلوس أو استرجاع', action: 'escalate', why: 'فلوس واسترجاع — متسيبش البوت يتصرف لوحده.', patterns: ['فلوسي', 'استرجاع', 'استبدال', 'ارجع', 'مرتجع'] },
+  { id: 'jobspam', label: 'سبام شغل أو ربح', action: 'hide', why: 'سبام شغل من البيت أو ربح سريع.', patterns: ['شغل\\s*من\\s*البيت', 'ربح', 'استثمار', 'كسبان', 'دولار', 'اشترك', 'كود خصم'] },
+];
+
+const ACTIONS = {
+  hide: { label: 'إخفاء', rank: 3 },
+  escalate: { label: 'حوّلها لبشري', rank: 2 },
+  flag: { label: 'راجعها', rank: 1 },
+  allow: { label: 'سيبها', rank: 0 },
+};
+
+const WEEK = [
+  { day: 'السبت', type: 'عرض', goal: 'offer', platform: 'facebook', time: '٨:٣٠ م', idea: 'عرض نهاية الأسبوع على أكتر منتج مبيع' },
+  { day: 'الأحد', type: 'نصيحة', goal: 'tip', platform: 'facebook', time: '١٢:٠٠ م', idea: 'نصيحة شراء تخص مجال شغلك' },
+  { day: 'الاثنين', type: 'سؤال', goal: 'ask', platform: 'story', time: '٩:٠٠ م', idea: 'سؤال للتفاعل: تختار إيه؟' },
+  { day: 'الثلاثاء', type: 'خلف الكواليس', goal: 'behind', platform: 'instagram', time: '١:٠٠ م', idea: 'فيديو قصير لتجهيز الطلبات' },
+  { day: 'الأربعاء', type: 'رأي عميل', goal: 'proof', platform: 'facebook', time: '٨:٠٠ م', idea: 'سكرين شوت من رد عميل مبسوط (بعد إذنه)' },
+  { day: 'الخميس', type: 'منتج جديد', goal: 'new', platform: 'instagram', time: '٧:٣٠ م', idea: 'أول صورة للمنتج الجديد' },
+  { day: 'الجمعة', type: 'عرض', goal: 'offer', platform: 'whatsapp', time: '١١:٠٠ ص', idea: 'رسالة واتساب للعملاء القدام بعرض محدود' },
+];
+
+const CHECKLIST = [
+  'الصورة واضحة ومش مكررة من بوست قديم.',
+  'أول سطر فيه سبب يخلي الناس توقف (مش «متاح الآن» وبس).',
+  'السعر مكتوب، أو مكتوب إنه في الخاص — واحد منهم مش الاتنين.',
+  'التوصيل ومدة الوصول مكتوبين.',
+  'وسيلة الطلب واضحة: كومنت، خاص، أو واتساب برقم.',
+  'مفيش وعد مش مضمون (توصيل بكرة، ضمان مدى الحياة).',
+  'الهاشتاجات مناسبة للمنصة (فيسبوك ٣-٥، إنستجرام ٨-١٢).',
+  'مفيش أخطاء إملائية في اسم المنتج أو السعر.',
+  'البوست مفيهوش رقم عميل أو بيانات حد تاني.',
+  'لو البوست فيه شكوى أو اعتذار: اتكتب بالاسم ومتحولش لبشري؟',
+];
+
+const PROMPT = `أنت مساعد إدارة صفحة سوشيال ميديا لمشروع صغير في مصر. هتشتغل على ٣ حاجات بس، وبالمصري العامي مش بالفصحى.
+
+المعلومات الثابتة بتاعة المشروع (غيّرها لبياناتك):
+- اسم الصفحة: ___
+- المنتجات: ___
+- رقم الواتساب للطلب: ___
+- التوصيل: ___ (مدة ومحافظات)
+- الاسترجاع: ___ يوم
+- النبرة: مصري بسيط، محترم، من غير مبالغة.
+
+١) لو بعتلك تعليق أو رسالة عميل، ردّ بالشكل ده وبس:
+- النوع: (سؤال سعر / متاح / شحن / طلب / شكوى / استرجاع / مدح / سبام)
+- الأولوية: (عالية جدًا / عالية / متوسطة / منخفضة / تجاهل)
+- التحويل لبشري: (أيوه / لأ) + السبب
+- ٣ ردود بالنبرات دي: ودي، رسمي، مختصر
+قواعد الرد:
+- اكتب بالمصري، جمل قصيرة، مفيش فصحى ومفيش كلام شركات.
+- السعر والتوصيل اكتبهم من المعلومات الثابتة. لو مش موجودين اكتب [محتاج السعر] ومتخترعش.
+- متوعدش بحاجة مش مكتوبة فوق.
+- في الشكوى: اعتذر أول سطر، واطلب رقم الطلب، ومتقولش «هنحلها» قبل ما تعرف المشكلة.
+- في السبام: متردش، واكتب إنه يتخفي.
+
+٢) لو طلبت منك بوست:
+- اكتب ٣ نسخ: قصيرة (سطرين)، متوسطة (٤-٦ سطور)، وطويلة (٨ سطور).
+- كل نسخة: هوك في أول سطر، المعلومة، وسيلة الطلب، ٣-٥ هاشتاجات.
+- مفيش مبالغة («أفضل في مصر»، «الوحيد»)، ومفيش إيموجي أكتر من ٣.
+
+٣) لو طلبت منك فرز تعليقات: صنّف كل تعليق في سطر: (النوع — الأولوية — الإجراء: سيبها/راجعها/أخفيها/حوّلها لبشري) وسبب مختصر.
+
+قواعد أمان:
+- متقولش لأي عميل بيانات عميل تاني.
+- متطلبش من حد يحوّل فلوس على محفظة أو فودافون كاش، ولو حد طلب كده في تعليق اعمله «نصب».
+- لو مش متأكد من معلومة، اكتب [مش متأكد] بدل ما تخترع.
+
+ابدأ كل رد بـ: «تمام،» وبعدها الرد على طول من غير مقدمات.`;
+
+const IDEAS = {
+  offer: [
+    'خصم ٣ أيام على {product} — اكتب السعر والتاريخ',
+    'عرض اتنين بواحد على {product}',
+    'خصم للطلبات فوق ٥٠٠ جنيه — من غير ما تخصم على السعر نفسه',
+    'آخر ٥ قطع من {product} — صورة للكمية',
+    'عرض أول ١٠ عملاء: توصيل مجاني',
+  ],
+  new: [
+    'أول صورة لـ{product} — لقطة واحدة قوية',
+    '{product} وصل بثلاث ألوان — صورة مجمعة',
+    'قبل وبعد: شكل {product} أول ما يوصل',
+    'فرق السعر بين {product} العادي والممتاز',
+  ],
+  tip: [
+    'إزاي تختار {product} من غير ما تتغش — ٣ علامات',
+    '٣ علامات إن {product} أصلي',
+    'إزاي تعرف المقاس الصح من غير ما تقيس',
+    'إزاي تحافظ على {product} يطول معاك',
+    'غلطة بيقع فيها ٨ من ١٠ عند شراء {product}',
+  ],
+  ask: [
+    'اختار اللون اللي يعجبك: صوّر ٣ ألوان واكتب «١ / ٢ / ٣»',
+    'إيه أكتر حاجة بتدور عليها في {product}؟',
+    'امتى بتحب تستلم طلبك: الصبح ولا بالليل؟',
+    'لو السعر واحد: تختار {product} ولا حاجة تانية؟',
+  ],
+  behind: [
+    'رحلة الطلب من أول رسالة لحد باب البيت',
+    'بنعبّي الطلبات إزاي — فيديو ١٥ ثانية',
+    'مين اللي بيرد عليك — صورة من غير فلاتر',
+    'بنختار {product} إزاي قبل ما ينزل',
+  ],
+  proof: [
+    'رأي عميل بعد أسبوع استخدام — سكرين شوت بإذنه',
+    'أكتر سؤال بيتكرر والرد عليه في بوست',
+    'صورة من تقييم عميل + ردك عليه',
+    'عميل رجع اشترى تاني — احكيله',
+  ],
+};
+
+const SEASON_IDEAS = [
+  'رأس السنة ١ يناير: عرض «بداية سنة جديدة» على {product} — التحضير يبدأ ٢٠ ديسمبر',
+  'عيد الميلاد القبطي ٧ يناير: باقة {product} كهدية — صورة بشكل هدية',
+  'رمضان ٨ فبراير: عرض «جهّز قبل رمضان» — التحضير كان لازم يبدأ ١٤ ديسمبر، إحنا متأخرين أسبوعين',
+  'عيد الأم ٢١ مارس: باقة هدية — التحضير يبدأ ٧ مارس',
+];
+
+const IMAGE_STYLES = [
+  { id: 'studio', label: 'استوديو أبيض', en: 'professional e-commerce product photo of {product}, centered on clean white background, soft studio lighting, sharp detail, no text' },
+  { id: 'beige', label: 'خلفية بيج دافية', en: 'professional product photo of {product} on warm beige backdrop, soft natural light, minimal shadows, no text' },
+  { id: 'life', label: 'لايف ستايل', en: 'lifestyle photo of {product} in use at a modern egyptian home, natural window light, shallow depth of field, no text' },
+  { id: 'flat', label: 'من فوق (فلات لاي)', en: 'flat lay photo of {product} with a few simple props on a neutral linen surface, top view, soft light, no text' },
+  { id: 'sale', label: 'مساحة لكلام العرض', en: 'product photo of {product} placed on the right side, large empty soft background space on the left for text, studio light, no text' },
+];
+
+const VIDEO_SHOTS = [
+  { at: '٠-٢ ثانية', shot: 'لقطة قريبة لـ{product} وسط الصورة', text: 'أول سطر من البوست (الهوك)' },
+  { at: '٢-٦ ثانية', shot: 'لقطة قريبة للتفاصيل والخامة', text: 'أهم ميزة واحدة بس' },
+  { at: '٦-١٠ ثانية', shot: 'لقطة استخدام أو حد بيمسكه', text: 'المشكلة اللي بيحلها' },
+  { at: '١٠-١٣ ثانية', shot: 'صورة المنتج كامل', text: 'السعر والعرض' },
+  { at: '١٣-١٥ ثانية', shot: 'شاشة واتساب أو لوجو الصفحة', text: 'اطلب على {wa}' },
+];
+
+const VIDEO_TOOLS = [
+  { name: 'HeyGen', max: '٦٠ ثانية للفيديو', quota: '٣ فيديوهات في الشهر', mark: 'أيوه', account: 'أيوه', tested: 'page', note: 'فيديو بمُتحدث افتراضي أو بصوتك — أطول مدة مجانية لقيتها، بس مش لقطات منتج.', url: 'https://www.heygen.com/pricing' },
+  { name: 'Fliki', max: 'حتى ٣ دقايق في الشهر', quota: '٣ كريديت شهريًا', mark: 'أيوه', account: 'أيوه', tested: 'page', note: 'فيديو من نص وصور وستوك بصوت — ٢٠ ثانية وأكتر متاحين مجانًا.', url: 'https://fliki.ai/pricing' },
+  { name: 'Google Flow (Veo)', max: '٨ ثواني للقطة', quota: '٥ لقطات في اليوم (٥٠ كريديت)', mark: 'مذكورة', account: 'أيوه (حساب جوجل)', tested: 'page', note: 'أحسن جودة مجانية للقطات المنتج. ٥ لقطات × ٨ ثواني = ٤٠ ثانية في اليوم.', url: 'https://labs.google/flow' },
+  { name: 'Krea', max: '٥ ثواني للقطة', quota: 'لقطتين في اليوم', mark: 'لأ', account: 'أيوه', tested: 'page', note: 'من غير علامة مائية، بس للاستخدام الشخصي مش التجاري.', url: 'https://www.krea.ai/pricing' },
+  { name: 'Kling AI', max: '٥-١٠ ثواني للقطة', quota: '٣ استخدامات في اليوم', mark: 'أيوه', account: 'أيوه', tested: 'page', note: 'التمديد لـ٣٠ ثانية بكريديت مدفوع.', url: 'https://klingai.com/' },
+  { name: 'PixVerse', max: '٥-٨ ثواني', quota: '٦٠ عند التسجيل + ٣٠ يوميًا', mark: 'أيوه (٥٤٠p)', account: 'أيوه', tested: 'page', note: 'الكريديت اليومي بيخلص في نفس اليوم.', url: 'https://pixverse.ai/' },
+  { name: 'Hailuo AI', max: '٦ ثواني', quota: 'كريديت ترحيب لمرة واحدة', mark: 'أيوه', account: 'أيوه', tested: 'page', note: 'مش بيتجدد يوميًا.', url: 'https://hailuoai.video/' },
+  { name: 'Runway', max: '٥-١٠ ثواني', quota: '١٢٥ كريديت لمرة واحدة', mark: 'أيوه', account: 'أيوه', tested: 'page', note: 'بعد ما يخلصوا مفيش مجاني.', url: 'https://runwayml.com/pricing' },
+  { name: 'Magic Hour (بدون حساب)', max: '٣ ثواني', quota: '٣ فيديوهات في اليوم', mark: 'أيوه', account: 'لأ', tested: 'tested', note: 'جربت التوليد بنفسي على الموقع: طلع فيديو ٣ ثواني ٤٨٠p من غير تسجيل ولا كارت. أطول من كده محتاج حساب.', url: 'https://magichour.ai/products/text-to-video' },
+  { name: 'Pollinations (صور بس)', max: 'صورة مش فيديو', quota: 'صورة كل ٤٥ ثانية', mark: 'لوجو صغير', account: 'لأ', tested: 'tested', note: 'دي اللي التطبيق بيستخدمها للصور — مجرّبة بنفسي النهاردة. الفيديو عندهم محتاج مفتاح.', url: 'https://image.pollinations.ai/prompt/white%20sneaker' },
+];
+
+
+// المحرك — دوال صافية بدون أي اتصال بأي حاجة، عشان تتجرب وتتكرر في التطبيق والكود
+
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const ar = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[Number(d)]);
+
+function norm(s) {
+  return (s || '')
+    .replace(/[\u064B-\u0652\u0670]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/ـ/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function hash(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100000;
+  return h;
+}
+const pick = (list, seed) => list[hash(seed) % list.length];
+
+function classify(text) {
+  const t = norm(text);
+  let best = null;
+  for (const rule of CLASSIFY) {
+    const hits = rule.words.filter((w) => t.includes(norm(w)));
+    if (hits.length && (!best || hits.length > best.hits.length)) best = { type: rule.type, hits };
+  }
+  const scam = MOD_RULES.find((r) => r.id === 'scam');
+  const scamHit = scam.patterns.some((p) => new RegExp(p).test(text || ''));
+  if (scamHit) return { type: 'spam', hits: ['تحويل/محفظة'], label: SPAM_REPLY.label, priority: SPAM_REPLY.priority, sla: SPAM_REPLY.sla, next: SPAM_REPLY.next, spam: true };
+  const type = best ? best.type : 'question';
+  const r = REPLIES[type];
+  return { type, hits: best ? best.hits : [], label: r.label, priority: r.priority, sla: r.sla, next: r.next, spam: false };
+}
+
+function fill(tpl, ctx) {
+  let out = tpl;
+  const name = (ctx.name || '').trim();
+  if (name) out = out.replace(/\{name\}/g, name);
+  else out = out.replace(/يا \{name\}/g, 'يا فندم').replace(/\s*\{name\}/g, '');
+  const map = {
+    product: ctx.product || '[اسم المنتج]',
+    price: ctx.price || '[محتاج السعر]',
+    shipping: ctx.shipping || '[محتاج مدة التوصيل]',
+    returns: ctx.returns || '[محتاج مدة الاسترجاع]',
+    wa: ctx.wa || '[محتاج رقم الواتساب]',
+    offer: ctx.offer || '[التفاصيل]',
+    tip: ctx.tip || '',
+  };
+  for (const [k, v] of Object.entries(map)) out = out.replace(new RegExp('\\{' + k + '\\}', 'g'), v);
+  return out.replace(/\s+/g, ' ').trim();
+}
+
+function replyPack(text, ctx) {
+  const c = classify(text);
+  if (c.spam) return { c, variants: [], note: SPAM_REPLY.next };
+  const tones = ['friendly', 'formal', 'short', 'sales'];
+  const labels = { friendly: 'ودي', formal: 'رسمي', short: 'مختصر', sales: 'بيعي' };
+  const variants = tones.map((tone) => {
+    const bank = REPLIES[c.type][tone] || REPLIES.question[tone];
+    return { tone, label: labels[tone], text: fill(pick(bank, text + tone), ctx) };
+  });
+  return { c, variants, note: c.next };
+}
+
+function generatePost(input) {
+  const platform = PLATFORMS.find((p) => p.id === input.platform) || PLATFORMS[0];
+  const goal = input.goal || 'offer';
+  const tone = input.tone || 'friendly';
+  const seed = (input.product || '') + (input.offer || '') + tone + platform.id;
+  const hook = pick(HOOKS[goal][tone], seed);
+  const tip = input.tip || pick(TIPS, seed);
+  const body = fill(BODY[goal], { ...input, tip });
+  const cta = fill(pick(CTAS[tone], seed + 'c'), input);
+  let tags = '';
+  if (input.tags !== false) {
+    const words = (input.product || '').split(/[\s،,]+/).filter((w) => w.length > 2).slice(0, 2).map((w) => '#' + w.replace(/[^\u0600-\u06FF\w]/g, ''));
+    const all = [...new Set([...words, ...TAGS.base, ...TAGS.extra.slice(0, 2)])].slice(0, platform.tags);
+    tags = all.join(' ');
+  }
+  const text = [hook + (goal === 'offer' ? ' 🎯' : ''), body, cta, tags].filter(Boolean).join('\n');
+  const warnings = [];
+  if (text.length > platform.limit) warnings.push(`أطول من حد ${platform.label} (${ar(text.length)} من ${ar(platform.limit)} حرف) — قصّره.`);
+  if (!input.product) warnings.push('مفيش اسم منتج — البوست هيطلع فيه [اسم المنتج].');
+  if (goal === 'offer' && !input.price) warnings.push('عرض من غير سعر — إما تكتب السعر أو تقول إنه في الخاص.');
+  if (!input.wa) warnings.push('مفيش رقم واتساب — العميل مش هيعرف يطلب.');
+  if (!input.shipping) warnings.push('مفيش مدة توصيل — أكتر سؤال هيتكرر.');
+  return { text, hook, body, cta, tags, platform, warnings, count: text.length };
+}
+
+function charInfo(text, platformId) {
+  const platform = PLATFORMS.find((p) => p.id === platformId) || PLATFORMS[0];
+  const count = (text || '').length;
+  return { count, limit: platform.limit, over: count > platform.limit, pct: Math.min(100, Math.round((count / platform.limit) * 100)) };
+}
+
+const emojiCount = (s) => (s.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu) || []).length;
+
+function moderate(text, customRules = []) {
+  const raw = text || '';
+  const t = norm(raw);
+  const reasons = [];
+  let rank = 0;
+  const bump = (action, label, why) => {
+    reasons.push({ label, action, actionLabel: ACTIONS[action].label, why });
+    if (ACTIONS[action].rank > rank) rank = ACTIONS[action].rank;
+  };
+  for (const rule of MOD_RULES) {
+    const hit = rule.patterns.some((p) => new RegExp(p, 'i').test(raw)) || rule.patterns.some((p) => { try { return new RegExp(p).test(t); } catch { return false; } });
+    if (hit) bump(rule.action, rule.label, rule.why);
+  }
+  for (const custom of customRules) {
+    if (!custom.word) continue;
+    if (t.includes(norm(custom.word))) bump(custom.action || 'flag', `كلمة عندك: ${custom.word}`, 'دي قاعدة أنت ضفتها بنفسك.');
+  }
+  if (emojiCount(raw) >= 8) bump('flag', 'إيموجي كتير', 'تعليق مليان إيموجي — غالبًا سبام.');
+  if ((raw.match(/@/g) || []).length >= 4) bump('hide', 'منشن كتير', 'منشن جماعي — سبام.');
+  if (raw.length > 600) bump('flag', 'تعليق طويل جدًا', 'أطول من ٦٠٠ حرف — راجعه قبل ما ترد.');
+  const action = rank === 3 ? 'hide' : rank === 2 ? 'escalate' : rank === 1 ? 'flag' : 'allow';
+  return { action, actionLabel: ACTIONS[action].label, reasons, score: Math.min(100, rank * 30 + reasons.length * 5) };
+}
+
+function planWeek() {
+  return WEEK.map((d) => {
+    const p = PLATFORMS.find((x) => x.id === d.platform);
+    return { ...d, platformLabel: p.label, best: p.best };
+  });
+}
+
+function bestTimes() {
+  return PLATFORMS.map((p) => ({ id: p.id, label: p.label, best: p.best, limit: p.limit, tags: p.tags }));
+}
+
+
+function ideaBank(product, count = 12) {
+    const name = product || 'المنتج';
+    const out = [];
+    for (const [goal, list] of Object.entries(IDEAS)) {
+        for (const idea of list) out.push({ goal, title: idea.replace(/\{product\}/g, name) });
+    }
+    for (const idea of SEASON_IDEAS) out.push({ goal: 'season', title: idea.replace(/\{product\}/g, name) });
+    const labels = { offer: 'عرض', new: 'جديد', tip: 'نصيحة', ask: 'تفاعل', behind: 'خلف الكواليس', proof: 'رأي عميل', season: 'موسمي' };
+    return out.slice(0, count).map((i) => ({ ...i, label: labels[i.goal] || i.goal }));
+}
+
+function imagePrompt(product, styleId, seed = 7) {
+    const style = IMAGE_STYLES.find((s) => s.id === styleId) || IMAGE_STYLES[0];
+    const name = product || 'the product';
+    const en = style.en.replace(/\{product\}/g, name);
+    const url = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(en) + '?width=768&height=768&seed=' + seed;
+    return { style: style.label, en, url };
+}
+
+function videoScript(product, wa, hook) {
+    const name = product || 'المنتج';
+    return {
+        seconds: 15,
+        shots: VIDEO_SHOTS.map((s) => ({ ...s, shot: s.shot.replace(/\{product\}/g, name), text: s.text.replace(/\{wa\}/g, wa || '[رقم الواتساب]') })),
+        caption: `${hook || 'شوف الجديد'} — ${name}. اطلب على ${wa || '[رقم الواتساب]'}.`,
+    };
+}
+
+
+// واجهة التطبيق — جافاسكريبت عادي، بتشتغل من غير سيرفر ومن غير أي مكتبة
+const $ = (id) => document.getElementById(id);
+const S = {
+  get() { try { return JSON.parse(localStorage.getItem('t77') || '{}'); } catch { return {}; } },
+  set(v) { localStorage.setItem('t77', JSON.stringify(v)); },
+};
+let biz = S.get();
+const fields = ['name', 'product', 'price', 'shipping', 'returns', 'wa'];
+const val = (id) => $(id).value;
+
+function saveBiz() {
+  fields.forEach((f) => { biz[f] = $(f).value; });
+  S.set(biz);
+  renderQueue();
+}
+fields.forEach((f) => {
+  const el = $(f);
+  el.value = biz[f] || (f === 'shipping' ? '٢-٤ أيام عمل' : f === 'returns' ? '١٤' : '');
+  el.addEventListener('input', saveBiz);
+});
+
+function tab(name) {
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + name));
+  document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
+}
+document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab)));
+
+const copy = async (text, btn) => {
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'اتنسخ ✓'; }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); btn.textContent = 'اتنسخ ✓'; }
+  setTimeout(() => { btn.textContent = 'انسخ'; }, 1500);
+};
+function copyBtn(text) {
+  const b = document.createElement('button');
+  b.className = 'ghost';
+  b.textContent = 'انسخ';
+  b.onclick = () => copy(text, b);
+  return b;
+}
+
+// كاتب
+$('write-go').onclick = () => {
+  const r = generatePost({
+    platform: $('platform').value, goal: $('goal').value, tone: $('tone').value,
+    product: val('product'), offer: val('offer'), price: val('price'), shipping: val('shipping'), wa: val('wa'),
+  });
+  const box = $('write-out');
+  box.innerHTML = '';
+  const pre = document.createElement('pre'); pre.textContent = r.text; box.appendChild(pre);
+  const meta = document.createElement('p'); meta.className = 'meta';
+  meta.textContent = `${r.count} حرف من ${r.platform.limit} · ${r.platform.label}`; box.appendChild(meta);
+  if (r.warnings.length) { const w = document.createElement('ul'); w.className = 'warn'; r.warnings.forEach((x) => { const li = document.createElement('li'); li.textContent = x; w.appendChild(li); }); box.appendChild(w); }
+  const add = document.createElement('button'); add.className = 'primary'; add.textContent = 'ضيفه للخطة';
+  add.onclick = () => { const q = S.get(); q.queue = q.queue || []; q.queue.push({ text: r.text, platform: r.platform.label }); S.set(q); renderQueue(); add.textContent = 'اتضاف ✓'; };
+  box.appendChild(add);
+  box.appendChild(copyBtn(r.text));
+};
+
+// ردود
+$('reply-go').onclick = () => {
+  const pack = replyPack($('comment').value, { product: val('product'), price: val('price'), shipping: val('shipping'), returns: val('returns'), wa: val('wa'), name: '' });
+  const box = $('reply-out'); box.innerHTML = '';
+  const head = document.createElement('p'); head.className = 'meta';
+  head.textContent = `${pack.c.label} · أولوية ${pack.c.priority} · ${pack.c.sla}`; box.appendChild(head);
+  const next = document.createElement('p'); next.className = 'key'; next.textContent = pack.note; box.appendChild(next);
+  if (pack.c.spam) { const w = document.createElement('p'); w.className = 'danger'; w.textContent = 'متردش — ده سبام أو نصب. أخفيه.'; box.appendChild(w); return; }
+  pack.variants.forEach((v) => {
+    const d = document.createElement('div'); d.className = 'rep';
+    const t = document.createElement('p'); t.className = 'tone'; t.textContent = v.label;
+    const p = document.createElement('p'); p.dir = 'auto'; p.textContent = v.text;
+    d.append(t, p, copyBtn(v.text)); box.appendChild(d);
+  });
+};
+
+// مودريشن
+$('mod-go').onclick = () => {
+  const r = moderate($('modtext').value, (S.get().rules || []));
+  const box = $('mod-out'); box.innerHTML = '';
+  const h = document.createElement('p'); h.className = 'key';
+  h.textContent = `الإجراء: ${r.actionLabel} · درجة الخطر ${r.score} من ١٠٠`; box.appendChild(h);
+  if (!r.reasons.length) { const p = document.createElement('p'); p.textContent = 'مفيش حاجة مريبة. سيبه عادي.'; box.appendChild(p); return; }
+  const ul = document.createElement('ul'); ul.className = 'warn';
+  r.reasons.forEach((x) => { const li = document.createElement('li'); li.textContent = `${x.label} — ${x.why} (${x.actionLabel})`; ul.appendChild(li); });
+  box.appendChild(ul);
+};
+
+// أفكار
+$('ideas-go').onclick = () => {
+  const list = ideaBank(val('product'), Number($('ideas-count').value));
+  const box = $('ideas-out'); box.innerHTML = '';
+  list.forEach((i, n) => {
+    const d = document.createElement('div'); d.className = 'row';
+    const t = document.createElement('p'); t.textContent = `${n + 1}. [${i.label}] ${i.title}`;
+    d.append(t, copyBtn(i.title)); box.appendChild(d);
+  });
+};
+
+// صور وفيديو
+$('img-go').onclick = () => {
+  const r = imagePrompt(val('product') || 'product', $('imgstyle').value, Math.floor(Math.random() * 9999));
+  const box = $('img-out'); box.innerHTML = '';
+  const p = document.createElement('pre'); p.dir = 'ltr'; p.textContent = r.en; box.appendChild(p);
+  const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'btn'; a.textContent = 'افتح الصورة المجانية';
+  box.append(a, copyBtn(r.en));
+  const note = document.createElement('p'); note.className = 'meta'; note.textContent = 'الصورة بتتولد مجانًا من غير حساب، وفيها لوجو صغير، وصورة واحدة كل ٤٥ ثانية.'; box.appendChild(note);
+};
+$('video-go').onclick = () => {
+  const v = videoScript(val('product'), val('wa'), null);
+  const box = $('video-out'); box.innerHTML = '';
+  v.shots.forEach((s) => { const p = document.createElement('p'); p.className = 'meta'; p.textContent = `${s.at} — ${s.shot} · على الشاشة: ${s.text}`; box.appendChild(p); });
+  const pre = document.createElement('pre'); pre.textContent = v.caption; box.appendChild(pre);
+  box.appendChild(copyBtn(v.caption));
+};
+
+// خطة
+function renderQueue() {
+  const q = (S.get().queue || []);
+  const box = $('queue'); if (!box) return;
+  box.innerHTML = '';
+  if (!q.length) { const p = document.createElement('p'); p.className = 'meta'; p.textContent = 'مفيش بوستات في الخطة.'; box.appendChild(p); return; }
+  q.forEach((item, i) => {
+    const d = document.createElement('div'); d.className = 'row';
+    const pre = document.createElement('pre'); pre.textContent = `${i + 1}. [${item.platform}] ${item.text}`;
+    const del = document.createElement('button'); del.className = 'ghost'; del.textContent = 'امسح';
+    del.onclick = () => { const s = S.get(); s.queue.splice(i, 1); S.set(s); renderQueue(); };
+    d.append(pre, copyBtn(item.text), del); box.appendChild(d);
+  });
+}
+
+// برومت
+$('prompt-text').value = PROMPT;
+$('prompt-copy').onclick = (e) => copy(PROMPT, e.target);
+renderQueue();
+tab('ideas');
+
+</script>
+</body>
+</html>
