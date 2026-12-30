@@ -3,20 +3,38 @@ on:
   schedule:
     - cron: "0 * * * *"   # كل ساعة
   workflow_dispatch: {}
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      - name: Check that publishing is configured
+        id: config
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          if [ -z "$FB_PAGE_ID" ] || [ -z "$FB_PAGE_TOKEN" ]; then
+            echo "::notice title=Publishing is off::No FB_PAGE_ID and FB_PAGE_TOKEN secrets are set for this repository, so there is nothing to publish. This run did nothing and finished successfully. To turn publishing on, add both secrets under Settings -> Secrets and variables -> Actions."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.config.outputs.configured == 'true'
       - uses: actions/setup-node@v4
+        if: steps.config.outputs.configured == 'true'
         with:
           node-version: "20"
       - name: Publish due posts
+        if: steps.config.outputs.configured == 'true'
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: node publish.mjs
       - name: Save queue state
+        if: steps.config.outputs.configured == 'true'
         run: |
           git config user.name "studio77"
           git config user.email "actions@users.noreply.github.com"
