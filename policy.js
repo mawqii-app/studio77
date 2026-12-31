@@ -565,13 +565,17 @@
   /* ---------- أوفلاين: تسجيل الـservice worker ---------- */
   function registerSW() {
     if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
-    // لو التطبيق عنده service worker بتاعه، منسجّلش بتاعنا
-    fetch('sw.js', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-      if (r && r.ok) return;
-      navigator.serviceWorker.register('./policy-sw.js').catch(function () {});
-    }, function () {
-      navigator.serviceWorker.register('./policy-sw.js').catch(function () {});
-    });
+    // بنستنى شوية عشان لو التطبيق بيسجّل الـSW بتاعه، مايتعارضش معاه.
+    var go = function () {
+      setTimeout(function () {
+        navigator.serviceWorker.getRegistrations().then(function (rs) {
+          if (rs && rs.length) return;
+          navigator.serviceWorker.register('./policy-sw.js').catch(function () {});
+        }, function () {});
+      }, 1500);
+    };
+    if (document.readyState === 'complete') go();
+    else window.addEventListener('load', go);
   }
 
   function boot() {
